@@ -28,7 +28,7 @@ The `NEATAgent` handles the complex logic of managing a population of neural net
 
 ### initialize_population
 ```gdscript
-func initialize_population(inputs: int, outputs: int, population_size: int = 150, hidden_activation: String = "tanh", output_activation: String = "tanh", species_count: int = 5)
+func initialize_population(inputs: int, outputs: int, population_size: int = 150, hidden_activation: String = "tanh", output_activation: String = "tanh", species_count: int = 8)
 ```
 
 Initializes a fresh population.  
@@ -37,7 +37,37 @@ activations: Must be "tanh", "sigmoid", "relu", or "linear".
 
 ### import_template
 ```gdscript
-func import_template(network_data: Array, population_size: int = 10, species_count: int = 150)
+func import_template(network_data: Array, population_size: int = 150, species_count: int = 8)
 ```
 
 Seeds the population using a pre-trained network (from extract_champion_data). Use this to resume training / fine-tune an existing AI.
+
+### set_mutation_rates
+```gdscript
+func set_mutation_rates(rate_weight_mutate: float = 0.8, rate_connection_mutate: float = 0.1, rate_enable_mutate: float = 0.05, rate_node_mutate: float = 0.03)
+```
+
+Sets the probabilities (0.0 to 1.0) for mutations during breeding.
+
+### next_generation
+```gdscript
+func next_generation()
+```
+
+Calculates fitness for all species, removes the lowest performing networks, breeds the survivors, and applies mutations. Call this after every agent has finished their run and has been assigned a fitness value.
+
+### get_network_guess
+```gdscript
+func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32Array
+```
+
+Feeds the inputs into the network at the specific index within the population. Returns the output decisions.
+
+### extract_champion_data
+```gdscript
+func extract_champion_data() -> Array
+```
+
+Returns a serialized Array containing the Global Champion's structure.  
+Returns: An Array containing [inputs, outputs, hidden_func, output_func, connection_arrays...].  
+Usage: Save this array to a JSON file to save your AI, or pass it to NetworkAgent to run it.  
