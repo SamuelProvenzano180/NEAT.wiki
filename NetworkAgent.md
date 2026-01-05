@@ -4,7 +4,7 @@
 A lightweight runtime class for executing a trained neural network.
 
 ## Description
-While `NEATAgent` is for *training*, `NetworkAgent` is for *inference* (playing the game). It takes the data array exported by the trainer and reconstructs the network for fast execution. It does not possess any evolutionary capabilities.
+While `NEATAgent` is for training, `NetworkAgent` is for playing the game. It takes the data array exported by the `NEATAgent` and reconstructs the network for fast execution. It does not possess any evolutionary capabilities.
 
 ## Methods
 
