@@ -63,11 +63,69 @@ func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32A
 
 Feeds the inputs into the network at the specific index within the population. Returns the output decisions.
 
+### get_champion_guess
+```gdscript
+func get_champion_guess(inputs: PackedFloat32Array) -> PackedFloat32Array
+```
+
+Feeds the inputs into the champion network. Returns the output decisions.
+
+### set_network_fitness
+```gdscript
+func set_network_fitness(index: int, fitness: float)
+```
+
+Assigns a fitness score to a specific network. You must call this for every agent before calling next_generation.  
+index: The ID of the network (0 to population_size - 1).  
+fitness: The score (higher means network performed better). Must be > 0.  
+
+### get_champion_fitness
+```gdscript
+func get_champion_fitness() -> float
+```
+
+Returns the highest fitness score achieved in the current generation. Useful for displaying "High Score" UI to the player.
+
+### get_champion_connection_count
+```gdscript
+func get_champion_connection_count() -> int
+```
+
+Returns the number of active connections in the champion network. Useful for tracking how complex/smart your AI is becoming.
+
+### set_stagnation_limit
+```gdscript
+func set_stagnation_limit(limit: int)
+```
+
+Sets the "patience" of the evolution.  
+limit: The number of generations allowed to pass without a new global high score.  
+If this limit is reached, the system performs a "Mass Extinction" (resets everyone to the champion) to break out of a local optimum.  
+
+### set_connection_size_limit
+```gdscript
+func set_connection_size_limit(limit: int)
+```
+
+Sets a hard cap on network complexity.
+limit: Maximum number of connections allowed.  
+If a network reaches this size, it will stop mutating new connections (but can still adjust weights). Useful for keeping performance high.  
+If this limit is changed to a lower value and a networks connection count exceeds the new value, the network will not decrease its connection count. It will simply no longer perform mutations that can add an active connection.
+
+### force_champion_reset
+```gdscript
+func force_champion_reset()
+```
+
+Manually deletes the stored champion and resets the high score to 0.  
+Use this if a network gets a really high fitness out of luck without actually demonstrating skill in the environment.
+
 ### extract_champion_data
 ```gdscript
 func extract_champion_data() -> Array
 ```
 
-Returns a serialized Array containing the Global Champion's structure.  
+Returns a serialized Array containing the Global Champion's structure (only contains useful active connections).  
 Returns: An Array containing [inputs, outputs, hidden_func, output_func, connection_arrays...].  
-Usage: Save this array to a JSON file to save your AI, or pass it to NetworkAgent to run it.  
+Save this array to a JSON file to save your AI, or pass it to NetworkAgent to run it.  
+
