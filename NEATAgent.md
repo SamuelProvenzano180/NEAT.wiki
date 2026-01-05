@@ -29,3 +29,13 @@ The `NEATAgent` handles the complex logic of managing a population of neural net
 ### initialize_population
 ```gdscript
 func initialize_population(inputs: int, outputs: int, population_size: int = 150, hidden_activation: String = "tanh", output_activation: String = "tanh", species_count: int = 5)
+
+Initializes a fresh population.
+inputs: Number of sensors. (A bias node is automatically added internally).
+activations: Must be "tanh", "sigmoid", "relu", or "linear".
+
+### import_template
+```gdscript
+func import_template(network_data: Array, population_size: int = 10, species_count: int = 150)
+
+Seeds the population using a pre-trained network (from extract_champion_data). Use this to resume training / fine-tune an existing AI.
