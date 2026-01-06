@@ -123,7 +123,7 @@ Use this if a network gets a really high fitness out of luck without actually de
 
 ### has_champion
 ```gdscript
-bool has_champion()
+func has_champion() -> bool
 ```
 
 Check if a champion exists.
