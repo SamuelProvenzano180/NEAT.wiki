@@ -21,7 +21,7 @@ The `NEATAgent` handles the complex logic of managing a population of neural net
 | `int` | **[get_champion_connection_count](#get_champion_connection_count)** ( ) | Returns the complexity (connection count) of the champion. |
 | `void` | **[set_stagnation_size_limit](#set_stagnation_size_limit)** ( limit ) | Sets how many generations without improvement allowed before a full reset. |
 | `void` | **[set_connection_size_limit](#set_connection_size_limit)** ( limit ) | Caps the maximum number of connections a network can grow to. |
-| `void` | **[force_champion_reset](#force_champion_reset)** ( ) | Clears the current champion cache. |
+| `void` | **[force_champion_reset](#force_champion_reset)** ( ) | Erases the current champion. |
 | `bool` | **[has_champion](#has_champion)** ( ) | Checks if a champion exists. |
 | `Array` | **[extract_champion_data](#extract_champion_data)** ( ) | Exports the data of the global champion for saving or use in `NetworkAgent`. |
 
@@ -119,6 +119,7 @@ func force_champion_reset()
 ```
 
 Manually deletes the stored champion and resets the high score to 0.  
+Will also reset stagnation counter back to 0.  
 Use this if a network gets a really high fitness out of luck without actually demonstrating skill in the environment.
 
 ### has_champion
