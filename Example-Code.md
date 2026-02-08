@@ -2,7 +2,8 @@ NOTE: This demo project was created using Godot 4.5
 
 In a Godot project after the plugin has been imported, create a new scene. Attach a script to that root node (Node2D) and paste the script below into it. Run the program and watch NEAT learn to play Lunar Lander.
 
-`extends Node2D
+```GDScript
+extends Node2D
 
 var ship_img_data = "iVBORw0KGgoAAAANSUhEUgAAABsAAAAlCAYAAACzpJKIAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAG6ADAAQAAAABAAAAJQAAAADoHlIeAAABH0lEQVRIDe2W0Q7DIAhF57L//2WnztuiIsi0Jlu6F9Qhh4tK6h72nydbHBmrQ4tzgnh/spw7th8DiTjkFAIExgmpA2aoGkt10EAAjwA1mKgIIFgNKMFMoBHgE047rKhsIgE2LrsYIP2rN55BE3trGV+9RKV31duDdfLYsZTsVmVbYd0yFvrJhJbIWmqTMgqK/HpOcmKHJhgbwbB4w1Kx6gtRz7WKmm+jFUAT+N8zazpzlv37XZ9TtkIV7kURn04SZOa2gQBL2lniABYYKwUB97EZmj5pLwUBG4Fb35nYQUjNkaBqpePowlBnNXrlEPZ1j4Ut47egzA3bce/KTFhY6bJu1sAmVSEzVl0Dg/cVtoAtUoU8WXXxz9g+rmohR+w3SLQ/Wdq6sFYAAAAASUVORK5CYII="
 var flame_img_data = "iVBORw0KGgoAAAANSUhEUgAAAA0AAAAyCAYAAACHx1EEAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAMgAAAACKuzf5AAAA3UlEQVRIDe2U0RXDIAhFNRt0hczQ/SfIDF2hI9g+5R0J4rHJ6Sd+RBFuHhBjSjGiA9GB6EB0YNmBrCJKOcTa1e6rrfOzzjV+U+6fl4S6ygSVLArchHooU3tIrrR7hAMp52w5KiGSKpwNDWhZDxnWdVZy8q+A2T9DfOVi/gMkX38QMvtQynJEhli7waPkp/duBy1xNrQPmSBrjhDzpwptRRJa1sV6wBJS71kvb0H6z4VEP4f715J6dGoIuqU0h5yuQQXDpoe9niIC1IUCJ8ZcqfkvPaGGS6ReJFfIKfABsjMn0f7pHIsAAAAASUVORK5CYII="
@@ -416,4 +417,5 @@ func test(delta):
 	
 	#Reset scene if one ship becomes disabled
 	if !current_ship.is_enabled():
-		reset_scene()`
+		reset_scene()
+```
