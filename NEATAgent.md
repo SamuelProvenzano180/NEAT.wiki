@@ -19,7 +19,7 @@ It leverages Godot's C++ GDExtension for high-performance simulation of large po
 | `void` | **[set_network_fitness](#set_network_fitness)** ( index: `int`, fitness: `float` ) | Assigns a performance score to a network for the current generation. |
 | `float` | **[get_network_fitness](#get_network_fitness)** ( index: `int` ) | Retrieves the assigned fitness score for a specific network. |
 | `int` | **[get_network_connection_amount](#get_network_connection_amount)** ( index: `int` ) | Returns the total count of enabled connection genes in a network. |
-| `int` | **[get_network_neuron_amount](#get_network_neuron_amount)** ( index: `int` ) | Returns the total count of neurons (nodes) in a network's topology. |
+| `int` | **[get_network_neuron_amount](#get_network_neuron_amount)** ( index: `int` ) | Returns the total count of neurons in a network's topology. |
 | `GenomeData` | **[extract_pruned_network_data](#extract_pruned_network_data)** ( index: `int` ) | Optimizes a network by removing "dead-end" paths and returns a new `GenomeData` resource. |
 | `void` | **[next_generation](#next_generation)** ( ) | Performs the evolutionary step: Speciation, Culling, Breeding, and Mutation. |
 
