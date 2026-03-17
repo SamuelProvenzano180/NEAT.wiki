@@ -1,9 +1,11 @@
-# Welcome to the NEAT Plugin for Godot
+# NEAT Plugin for Godot
 
-This plugin provides a high-performance C++ implementation of Neuroevolution of Augmenting Topologies (NEAT) for Godot 4.5+.
+This plugin provides a C++ implementation of Neuroevolution of Augmenting Topologies (NEAT) for Godot 4.5+.
 
-## Workflow
-There are two main classes used in this plugin:
+NEAT will evolve a Continuous-Time Recurrent Neural Networks (CTRNN) capable of short term memory for your game.
+
+## What is included?
+There are 4 classes used in this plugin:
 
 1. **[NEATAgent](NEATAgent)** - The **Trainer**.
    * Use this class during the training phase.
