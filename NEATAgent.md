@@ -32,7 +32,66 @@ func initialize_population(configuration: NEATConfig) -> void
 
 Sets up a fresh population. It creates an initial set of networks with the specified input/output count, connecting them with random weights based on the initial_enabled_percent in the config.
 
-### initialize_population
+### import_template
 ```gdscript
-func initialize_population(configuration: NEATConfig) -> void
+func import_template(genome_data: GenomeData, configuration: NEATConfig) -> void
 ```
+
+Seeds the entire population using a single GenomeData object (usually a "Champion" from a previous run). This allows for continuous training or fine-tuning of an existing brain.
+
+### get_network_guess
+```gdscript
+func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32Array
+```
+
+Processes the input array through the network at the given index.
+*NOTE*: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
+
+### clear_network_memory
+```gdscript
+func clear_network_memory(index: int) -> void
+```
+
+Resets all internal neuron values. This is critical to call between separate evaluation trials to ensure an agent’s performance isn't being influenced by "memory" from a previous run.
+
+### set_network_fitness
+```gdscript
+func set_network_fitness(index: int, fitness: float) -> void
+```
+
+Assigns a fitness score to a specific network. NEAT uses this to determine which networks survive and reproduce. Relatively, higher scores increase the probability of a network's genes being passed to the next generation. Fitness must be greater than 0 before next_generation() is called.
+
+### get_network_fitness
+```gdscript
+func get_network_fitness(index: int) -> float
+```
+
+Returns the current fitness score assigned to the network at the specified index.
+
+### get_network_connection_amount
+```gdscript
+func get_network_connection_amount(index: int) -> int
+```
+
+Returns the number of enabled connections in the specified network. Useful for applying evolutionary pressure against overly complex networks.
+
+### get_network_neuron_amount
+```gdscript
+func get_network_neuron_amount(index: int) -> int
+```
+
+Returns the total number of neurons in the specified network. Useful for applying evolutionary pressure against overly complex networks.
+
+### extract_pruned_network_data
+```gdscript
+func extract_pruned_network_data(index: int) -> GenomeData
+```
+
+Optimizes a network by identifying and removing dead-end neurons and connections that do not lead from an input to an output. Returns the result as a new GenomeData object.
+
+### next_generation
+```gdscript
+func next_generation() -> void
+```
+
+Triggers the evolutionary step. This performs speciation, culls the weakest performers, breeds survivors, and applies mutations to the next generation of agents.
