@@ -15,7 +15,7 @@ It leverages Godot's C++ GDExtension for high-performance simulation of large po
 | `void` | **[initialize_population](#initialize_population)** ( configuration: `NEATConfig` ) | Seeds a new population based on parameters in the provided config. |
 | `void` | **[import_template](#import_template)** ( genome: `GenomeData`, config: `NEATConfig` ) | Resumes evolution using a specific genome as the starting template. |
 | `PackedFloat32Array` | **[get_network_guess](#get_network_guess)** ( index: `int`, inputs: `PackedFloat32Array` ) | Passes inputs to a network and returns its current output state. |
-| `void` | **[clear_network_memory](#clear_network_memory)** ( index: `int` ) | Resets the internal temporal state (voltages) of a specific network. |
+| `void` | **[clear_network_memory](#clear_network_memory)** ( index: `int` ) | Resets the internal state of a specific network. |
 | `void` | **[set_network_fitness](#set_network_fitness)** ( index: `int`, fitness: `float` ) | Assigns a performance score to a network for the current generation. |
 | `float` | **[get_network_fitness](#get_network_fitness)** ( index: `int` ) | Retrieves the assigned fitness score for a specific network. |
 | `int` | **[get_network_connection_amount](#get_network_connection_amount)** ( index: `int` ) | Returns the total count of enabled connection genes in a network. |
