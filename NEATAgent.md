@@ -4,9 +4,7 @@
 The core controller for the CTRNN-NEAT evolutionary process. This class manages the lifecycle of a population, from initial seeding to cross-generational breeding and optimization.
 
 ## Description
-The `NEATAgent` implements the NEAT (Neuroevolution of Augmenting Topologies) algorithm with a focus on **Continuous-Time Recurrent Neural Networks (CTRNN)**. Unlike traditional NEAT, this implementation evolves "Leaky Integrator" neurons, allowing agents to develop temporal dynamics and internal state (memory).
-
-It leverages Godot's C++ GDExtension for high-performance simulation of large populations and provides automated topology pruning to keep evolved networks efficient.
+The `NEATAgent` implements the NEAT (Neuroevolution of Augmenting Topologies) algorithm with a focus on **Continuous-Time Recurrent Neural Networks (CTRNN)**.
 
 ## Methods
 
