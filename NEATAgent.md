@@ -28,9 +28,11 @@ The `NEATAgent` implements the NEAT (Neuroevolution of Augmenting Topologies) al
 ### initialize_population
 ```gdscript
 func initialize_population(configuration: NEATConfig) -> void
+```
 
 Sets up a fresh population. It creates an initial set of networks with the specified input/output count, connecting them with random weights based on the initial_enabled_percent in the config.
 
 ### initialize_population
 ```gdscript
 func initialize_population(configuration: NEATConfig) -> void
+```
