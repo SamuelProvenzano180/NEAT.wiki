@@ -1,29 +1,35 @@
 # NEATAgent
 **Inherits:** `RefCounted`
 
-The core manager node for the evolutionary algorithm. Use this to train your population.
+The core controller for the CTRNN-NEAT evolutionary process. This class manages the lifecycle of a population, from initial seeding to cross-generational breeding and optimization.
 
 ## Description
-The `NEATAgent` handles the complex logic of managing a population of neural networks. It automatically handles speciation, fitness tracking, mutation, and breeding. 
+The `NEATAgent` implements the NEAT (Neuroevolution of Augmenting Topologies) algorithm with a focus on **Continuous-Time Recurrent Neural Networks (CTRNN)**. Unlike traditional NEAT, this implementation evolves "Leaky Integrator" neurons, allowing agents to develop temporal dynamics and internal state (memory).
+
+It leverages Godot's C++ GDExtension for high-performance simulation of large populations and provides automated topology pruning to keep evolved networks efficient.
 
 ## Methods
 
 | Return Type | Method | Description |
 | :--- | :--- | :--- |
-| `void` | **[initialize_population](#initialize_population)** ( inputs, outputs, population_size=150, ... ) | Initializes the first generation with random weights. |
-| `void` | **[import_template](#import_template)** ( network_data, population_size=150, ... ) | Initializes a population based on an existing trained network. |
-| `void` | **[set_mutation_rates](#set_mutation_rates)** ( weight, connection, enable, node ) | Configures the probabilities for different mutation types. |
-| `void` | **[next_generation](#next_generation)** ( ) | Triggers the evolutionary step: culls weak networks and breeds new ones. |
-| `PackedFloat32Array` | **[get_network_guess](#get_network_guess)** ( index, inputs ) | Runs the specific network at `index` and returns the output. |
-| `PackedFloat32Array` | **[get_champion_guess](#get_champion_guess)** ( inputs ) | Runs the best performing network from the *previous* generation. |
-| `void` | **[set_network_fitness](#set_network_fitness)** ( index, fitness ) | Assigns a fitness score to a specific network. |
-| `float` | **[get_champion_fitness](#get_champion_fitness)** ( ) | Returns the highest fitness score achieved in the current generation. |
-| `int` | **[get_champion_connection_count](#get_champion_connection_count)** ( ) | Returns the complexity (connection count) of the champion. |
-| `void` | **[set_stagnation_size_limit](#set_stagnation_size_limit)** ( limit ) | Sets how many generations without improvement allowed before a full reset. |
-| `void` | **[set_connection_size_limit](#set_connection_size_limit)** ( limit ) | Caps the maximum number of connections a network can grow to. |
-| `void` | **[force_champion_reset](#force_champion_reset)** ( ) | Erases the current champion. |
-| `bool` | **[has_champion](#has_champion)** ( ) | Checks if a champion exists. |
-| `Array` | **[extract_champion_data](#extract_champion_data)** ( ) | Exports the data of the global champion for saving or use in `NetworkAgent`. |
+| `void` | **[initialize_population](#initialize_population)** ( configuration: `NEATConfig` ) | Seeds a new population based on parameters in the provided config. |
+| `void` | **[import_template](#import_template)** ( genome: `GenomeData`, config: `NEATConfig` ) | Resumes evolution using a specific genome as the starting template. |
+| `PackedFloat32Array` | **[get_network_guess](#get_network_guess)** ( index: `int`, inputs: `PackedFloat32Array` ) | Passes inputs to a network and returns its current output state. |
+| `void` | **[clear_network_memory](#clear_network_memory)** ( index: `int` ) | Resets the internal temporal state (voltages) of a specific network. |
+| `void` | **[set_network_fitness](#set_network_fitness)** ( index: `int`, fitness: `float` ) | Assigns a performance score to a network for the current generation. |
+| `float` | **[get_network_fitness](#get_network_fitness)** ( index: `int` ) | Retrieves the assigned fitness score for a specific network. |
+| `int` | **[get_network_connection_amount](#get_network_connection_amount)** ( index: `int` ) | Returns the total count of enabled connection genes in a network. |
+| `int` | **[get_network_neuron_amount](#get_network_neuron_amount)** ( index: `int` ) | Returns the total count of neurons (nodes) in a network's topology. |
+| `GenomeData` | **[extract_pruned_network_data](#extract_pruned_network_data)** ( index: `int` ) | Optimizes a network by removing "dead-end" paths and returns a new `GenomeData` resource. |
+| `void` | **[next_generation](#next_generation)** ( ) | Performs the evolutionary step: Speciation, Culling, Breeding, and Mutation. |
+
+---
+
+## Method Descriptions
+
+### initialize_population
+```gdscript
+func initialize_population(configuration: NEATConfig) -> void
 
 ## Method Descriptions
 
