@@ -32,3 +32,10 @@ func guess(inputs: PackedFloat32Array) -> PackedFloat32Array
 
 Processes the input array through the network.
 NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
+
+### clear_memory
+```gdscript
+func clear_memory() -> void
+```
+
+Clears the temporal state of all neurons. Useful if the agent is reset within a level and you don't want it to "remember" the previous attempt.
