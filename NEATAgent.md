@@ -18,7 +18,7 @@ The `NEATAgent` implements the NEAT (Neuroevolution of Augmenting Topologies) al
 | `float` | **[get_network_fitness](#get_network_fitness)** ( index: `int` ) | Retrieves the assigned fitness score for a specific network. |
 | `int` | **[get_network_connection_amount](#get_network_connection_amount)** ( index: `int` ) | Returns the total count of enabled connection genes in a network. |
 | `int` | **[get_network_neuron_amount](#get_network_neuron_amount)** ( index: `int` ) | Returns the total count of neurons in a network's topology. |
-| `GenomeData` | **[extract_pruned_network_data](#extract_pruned_network_data)** ( index: `int` ) | Optimizes a network by removing "dead-end" paths and returns a new `GenomeData` resource. |
+| `GenomeData` | **[extract_pruned_network_data](#extract_pruned_network_data)** ( index: `int` ) | Optimizes a network by removing dead-end paths and returns a new `GenomeData` resource. |
 | `void` | **[next_generation](#next_generation)** ( ) | Performs the evolutionary step: Speciation, Culling, Breeding, and Mutation. |
 
 ---
@@ -59,7 +59,7 @@ Resets all internal neuron values. This is critical to call between separate eva
 func set_network_fitness(index: int, fitness: float) -> void
 ```
 
-Assigns a fitness score to a specific network. NEAT uses this to determine which networks survive and reproduce. Relatively, higher scores increase the probability of a network's genes being passed to the next generation. Fitness must be greater than 0 before next_generation() is called.
+Assigns a fitness score to a specific network. NEAT uses this to determine which networks survive and reproduce. Relatively, higher scores increase the probability of a network's genes being passed to the next generation. Fitness must be greater than 0 before `next_generation()` is called.
 
 ### get_network_fitness
 ```gdscript
@@ -87,7 +87,7 @@ Returns the total number of neurons in the specified network. Useful for applyin
 func extract_pruned_network_data(index: int) -> GenomeData
 ```
 
-Optimizes a network by identifying and removing dead-end neurons and connections that do not lead from an input to an output. Returns the result as a new GenomeData object.
+Optimizes a network by identifying and removing dead-end neurons and connections that do not lead from an input to an output. Returns the result as a new `GenomeData` object.
 
 ### next_generation
 ```gdscript
