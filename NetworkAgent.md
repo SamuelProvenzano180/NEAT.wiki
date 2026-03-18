@@ -30,4 +30,5 @@ Sets up the internal neural structure.
 func guess(inputs: PackedFloat32Array) -> PackedFloat32Array
 ```
 
-Sets up the internal neural structure.
+Processes the input array through the network.
+NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
