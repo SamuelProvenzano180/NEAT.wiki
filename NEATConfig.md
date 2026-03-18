@@ -20,3 +20,5 @@ func initialize(inputs: int, outputs: int, population_size: int, desired_species
 ```
 
 Passes parameters into object.
+
+Note: 
