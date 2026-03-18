@@ -32,8 +32,6 @@ func initialize_population(configuration: NEATConfig) -> void
 
 Sets up a fresh population. It creates an initial set of networks with the specified input/output count, connecting them with random weights based on the initial_enabled_percent in the config.
 
-NOTE: All activation functions and output functions are tanh. This means that neurons will only output values between -1.0 and 1.0.
-
 NOTE: Bias node is automatically added as another input neuron. You must NOT add a 1.0 for bias input at the end of your guess array since that is dealt with internally.
 
 ### import_template
@@ -53,6 +51,8 @@ func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32A
 Processes the input array through the network at the given index.
 
 NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
+
+NOTE: All activation functions and output functions are tanh. This means that neurons will only output values between -1.0 and 1.0.
 
 ### clear_network_memory
 ```gdscript
