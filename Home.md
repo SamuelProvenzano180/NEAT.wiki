@@ -22,3 +22,6 @@ There are 4 classes used in this plugin:
 4. **[GenomeData](GenomeData)**
    * Use this class to contain a network's data.
    * Stores the specific topology (weights, connections neurons, leaks, etc) for the network.
+
+## How to import the plugin into your godot project
+Step 1: Head to the "Releases" tab on the GitHub page. 
