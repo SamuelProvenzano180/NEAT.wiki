@@ -1,4 +1,3 @@
-# NetworkAgent
 **Inherits:** `RefCounted`
 
 A class designed to run a single trained CTRNN-NEAT network. Use this class for execution of the trained network in your game.
