@@ -31,6 +31,7 @@ func initialize_population(configuration: NEATConfig) -> void
 ```
 
 Sets up a fresh population. It creates an initial set of networks with the specified input/output count, connecting them with random weights based on the initial_enabled_percent in the config.
+
 NOTE: Bias node is automatically added as another input neuron. You must NOT add a 1.0 for bias input at the end of your guess array since that is dealt with internally.
 
 ### import_template
@@ -40,12 +41,15 @@ func import_template(genome_data: GenomeData, configuration: NEATConfig) -> void
 
 Seeds the entire population using a single GenomeData object (usually a "Champion" from a previous run). This allows for continuous training or fine-tuning of an existing brain.
 
+Note: In regards to `connection_cap` and `neuron_cap`, 
+
 ### get_network_guess
 ```gdscript
 func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32Array
 ```
 
 Processes the input array through the network at the given index.
+
 NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
 
 ### clear_network_memory
