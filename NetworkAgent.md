@@ -34,6 +34,8 @@ Processes the input array through the network.
 
 NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
 
+NOTE: All activation functions and output functions are tanh. This means that neurons will only output values between -1.0 and 1.0.
+
 ### clear_memory
 ```gdscript
 func clear_memory() -> void
