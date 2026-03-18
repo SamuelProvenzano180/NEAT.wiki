@@ -7,7 +7,10 @@ A container resource that stores the complete topology and weight data of a sing
 `GenomeData` is the completely efficient form of an evolved brain. It is produced by `NEATAgent.extract_pruned_network_data()`.
 
 ## Methods
-
+| Return Type | Method | Description |
+| :--- | :--- | :--- |
+| `void` | **[initialize](#initialize)** ( genome_array: `Array` ) | Imports the genome_array array into the object. |
+| `Array` | **[get_genome_contents](#initiget_genome_contentslize)** ( ) | Imports the genome_array array into the object. |
 
 ## Method Descriptions
 
