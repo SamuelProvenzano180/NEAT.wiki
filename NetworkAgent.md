@@ -38,4 +38,4 @@ NOTE: Since CTRNN are being utilized, you may get different outputs from the sam
 func clear_memory() -> void
 ```
 
-Clears the temporal state of all neurons. Useful if the agent is reset within a level and you don't want it to "remember" the previous attempt.
+Resets all internal neuron values. This is critical to call between separate trials to ensure an agent’s performance isn't being influenced by "memory" from a previous run.
