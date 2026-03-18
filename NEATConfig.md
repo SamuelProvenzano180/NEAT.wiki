@@ -6,14 +6,16 @@ A configuration resource that stores the hyperparameters for the evolutionary pr
 ## Description
 `NEATConfig` allows you to define how your population evolves. By saving this as a `.tres` file in Godot, you can easily tweak mutation rates or population sizes without recompiling your C++ code.
 
-## Properties
-
-| Type | Name | Description |
+| Return Type | Method | Description |
 | :--- | :--- | :--- |
-| `int` | **population_size** | Number of agents per generation. |
-| `int` | **desired_species_count** | The target number of species for the compatibility threshold logic. |
-| `float` | **mutation_rate_weight** | Probability of a connection weight being mutated. |
-| `float` | **mutation_rate_connection** | Probability of a new connection being added. |
-| `float` | **mutation_rate_neuron** | Probability of a new neuron being added. |
-| `float` | **mutation_rate_leak** | Probability of a neuron's leak value (time constant) being mutated. |
-| `float` | **initial_enabled_percent** | Percentage of possible connections enabled during population initialization. |
+| `void` | **[initialize_population](#initialize_population)** ( configuration: `NEATConfig` ) | Seeds a new population based on parameters in the provided config. |
+
+## Method Descriptions
+
+### get_network_guess
+```gdscript
+func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32Array
+```
+
+Processes the input array through the network at the given index.
+NOTE: Si
