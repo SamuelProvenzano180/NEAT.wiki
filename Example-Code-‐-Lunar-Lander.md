@@ -5,183 +5,178 @@ In a Godot project after the plugin has been imported, create a new scene. Attac
 ```GDScript
 extends Node2D
 
+#Ship, flame, amd flag image data
 var ship_img_data = "iVBORw0KGgoAAAANSUhEUgAAABsAAAAlCAYAAACzpJKIAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAG6ADAAQAAAABAAAAJQAAAADoHlIeAAABH0lEQVRIDe2W0Q7DIAhF57L//2WnztuiIsi0Jlu6F9Qhh4tK6h72nydbHBmrQ4tzgnh/spw7th8DiTjkFAIExgmpA2aoGkt10EAAjwA1mKgIIFgNKMFMoBHgE047rKhsIgE2LrsYIP2rN55BE3trGV+9RKV31duDdfLYsZTsVmVbYd0yFvrJhJbIWmqTMgqK/HpOcmKHJhgbwbB4w1Kx6gtRz7WKmm+jFUAT+N8zazpzlv37XZ9TtkIV7kURn04SZOa2gQBL2lniABYYKwUB97EZmj5pLwUBG4Fb35nYQUjNkaBqpePowlBnNXrlEPZ1j4Ut47egzA3bce/KTFhY6bJu1sAmVSEzVl0Dg/cVtoAtUoU8WXXxz9g+rmohR+w3SLQ/Wdq6sFYAAAAASUVORK5CYII="
 var flame_img_data = "iVBORw0KGgoAAAANSUhEUgAAAA0AAAAyCAYAAACHx1EEAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAMgAAAACKuzf5AAAA3UlEQVRIDe2U0RXDIAhFNRt0hczQ/SfIDF2hI9g+5R0J4rHJ6Sd+RBFuHhBjSjGiA9GB6EB0YNmBrCJKOcTa1e6rrfOzzjV+U+6fl4S6ygSVLArchHooU3tIrrR7hAMp52w5KiGSKpwNDWhZDxnWdVZy8q+A2T9DfOVi/gMkX38QMvtQynJEhli7waPkp/duBy1xNrQPmSBrjhDzpwptRRJa1sV6wBJS71kvb0H6z4VEP4f715J6dGoIuqU0h5yuQQXDpoe9niIC1IUCJ8ZcqfkvPaGGS6ReJFfIKfABsjMn0f7pHIsAAAAASUVORK5CYII="
+var flag_img_data = "iVBORw0KGgoAAAANSUhEUgAAAC0AAACQCAYAAACcTuIxAAAAAXNSR0IArs4c6QAAASBJREFUeJzt2tEOgyAQRFG28f9/2b41aMAsImMnueepaYqZrBsFSpS+vfN9XIyR+Lwd4A7L0Odb/WuJfW93R8RhyCutYllpy9Db6IC6aaL/hKn1Wigztnkdy0pbhh5uj1qyN5o/u9EbvyGWlbYMPdUeGaNtkGFZaUKrEFqF0CqWoYdfLvU8c8WLI8Oy0pahp+YeK1rlYqXMykVudmoa1YehFUqmDXosK20Z+smVS/O2XuyN3N5Ss6y0ZejlC9uyYGfVstKEViG0CqFVCK1CaBVCqxBahdAqhFYhtAqhVQitYhl6K3N/l5wOj2lYVtoydJTE+dLu4JfOnVpWmtAqhFY5PD0euJaEZaUtQwMAAAAAAAAAAAAAAAAAAAAAAAD/4AswPRmizIlIsAAAAABJRU5ErkJggg=="
 
-#CREATE OBJECTS
-#Create random number generator
+#NEAT objects
 var randNum = RandomNumberGenerator.new()
-#Create all of the classes from NEAT library
 var config = NEATConfig.new()
 var neat = NEATAgent.new()
 var best_ship_genome = GenomeData.new()
 var test_ship = NetworkAgent.new()
 
-#CONFIG VARIABLES
-const INPUTS = 7
-const OUTPUTS = 2
-const POPULATION_SIZE = 150
-const SPECIES_COUNT = 13 #Must be at least 5 and less than POPULATION_SIZE / 10
-const INITIAL_CONNECTIONS = 0.75 #Given the initial input to output connections, how many start as enabled (1.0 = 100%)
-const WEIGHT_MUTATE_RATE = 1.0
-const CONNECTION_MUTATE_RATE = 0.04
-const TOGGLE_MUTATE_RATE = 0.01
-const NODE_MUTATE_RATE = 0.01
+#NEAT Parameters
+const INPUTS: int = 7
+const OUTPUTS: int = 2
+const POPULATION_SIZE: int = 125 #Cannot be < 50
+const SPECIES_COUNT: int = 12 #Must be >= 5 and < (POPULATION_SIZE / 10)
+const INITIAL_CONNECTIONS: float = 0.8
+const MAX_MEMORY_FRAMES: int = 200
 
-#ENVIRONMENT VARIABLES
-const GRAVITY = 350.0
-const ENGINE_ACCEL = 450.0
-const TORQUE_ACCEL = 1.8
+#Mutation rates
+const WEIGHT_MUTATION_CHANCE: float = 0.85
+const CONNECTION_MUTATION_CHANCE: float = 0.04
+const TOGGLE_MUTATION_CHANCE: float = 0.02
+const NEURON_MUTATION_CHANCE: float = 0.01
+const LEAK_MUTATION_CHANCE: float = 0.02
 
-#MODE (Left button to change)
-var mode = "train"
-var current_mode
+#Topology Caps
+const CONNECTION_CAP: int = 22
+const NEURON_CAP: int = 14
 
-#OTHER
-var gen = 0
-var current_trial = 0
-var time_left
-var ship_starting_pos
-var ships = []
-var label_node
-#Track best fitness (the ship thats genome will be stored in best_ship_genome)
-var best_ship_fitness = 0.0
+#Environmental constants
+const GRAVITY: float = 40.0
+const ENGINE_ACCEL: float = 50.0
+const TORQUE_ACCEL: float = 2.0
 
-var engine_speed = 25.0 #Speed up the engine for faster training (1.0 = normal speed, 2.0 = double speed, ...). Be careful with this!
-var max_time_per_trial = 12.0 #12 second to land
-var trials_per_gen = 5 #This means each ship must land 5 times in order to get average landing score to prevent lucky spawn and lucky high reward
-var force_champ_reset = 100 #generations that must pass before forcing a champ reset (another safeguard against lucky landing)
+const TRAIN_SPEED: float = 15.0
+const MAX_TIME_PER_TRIAL: float = 7.0
+const TRIALS_PER_GEN: int = 6 #Ships must land consistently to prevent lucky one-off scores (average of many lands shows true score)
+const GENS_FORCE_CHAMP_RESET: int = 50 #Sometimes a ship will get lucky (maybe from lucky flag placement). This forces a new champ every X gens.
 
+#Other simulation variables
+var mode: String = "train"
+var current_mode: String
+var gen: int = 0
+var current_trial: int = 0
+var time_left: float
+var ship_starting_pos: float
+var ships: Array = []
+var label_node: Label
+var best_ship_fitness: float = 0.0
+var eng_speed: float = 1.0
+var last_time: float
+
+#Ship class (handles data for individual ship)
 class ShipData:
-	#Just storing this as a static variable so i dont need to pass it into functions to access it
-	static var flag
-	#The node of this ship
-	var shipNode
+	static var flag: Node2D
+	var shipNode: Node2D
 	
-	#Ship properties
-	var pos = Vector2(0.0, -220.0)
-	var rot = 0.0
-	var vel = Vector2.ZERO
+	#Ship state variables
+	var pos: Vector2 = Vector2(0.0, -220.0)
+	var rot: float = 0.0
+	var vel: Vector2 = Vector2.ZERO
 	
-	var enabled = true
-	var accumulated_fitness = 100.0 #Give initial bonus
+	#Network state
+	var enabled: bool = true
+	var accumulated_fitness: float = 100.0 #Initial base fitness (allows us to subtract from a score without going into negative)
 	
-	func _init(flag_, shipNode_) -> void:
-		flag = flag_
-		shipNode = shipNode_
+	func _init(flag_node: Node2D, ship_node: Node2D) -> void:
+		flag = flag_node
+		shipNode = ship_node
 	
-	func reset(starting_pos):
+	func reset(starting_pos: float) -> void:
 		pos = Vector2(starting_pos, -220.0)
 		rot = 0.0
 		vel = Vector2.ZERO
 		enabled = true
 		accumulated_fitness = 100.0
 	
-	#Actual physics of the ship
-	func update_ship(delta, throttle, turn):
-		
+	func update_ship(throttle: float, turn: float, delta: float) -> void:
+		#Make the flame appear larger depending on throttle value
 		shipNode.get_child(0).get_child(0).scale = Vector2.ONE * pow(throttle, 2)
 		
-		#Apply gravity
-		vel.y += GRAVITY * delta
-		
-		#Move ship depending on throttle and its up direction
+		#Ship physics
+		vel.y += GRAVITY
 		var thrust_dir = Vector2.UP.rotated(rot)
-		vel += thrust_dir * (throttle * ENGINE_ACCEL * delta)
-		
-		#Rotate the ship
+		vel += thrust_dir * throttle * ENGINE_ACCEL
 		rot += turn * TORQUE_ACCEL * delta
-		#Move the ship
 		pos += vel * delta
 		
-		shipNode.position = get_pos()
-		shipNode.rotation = get_rot()
+		#Apply visuals to node
+		shipNode.position = pos
+		shipNode.rotation = rot
 	
-	#Get the state of the ship (inputs of the network)
-	func get_state():
+	func get_state() -> PackedFloat32Array:
+		#Normalizes inputs to be between -1.0 and 1.0 for the neural network
 		var dist_to_flag = flag.global_position - pos
-		var dist_to_wall = pos
 		return PackedFloat32Array([
-			clamp(dist_to_wall.x / 576.0, -1.0, 1.0),
-			clamp(dist_to_wall.y / 324.0, -1.0, 1.0),
+			#Distance to wall
+			clamp(pos.x / 576.0, -1.0, 1.0),
+			clamp(pos.y / 324.0, -1.0, 1.0),
+			#Distance to flag
 			clamp(dist_to_flag.x / 1152.0, -1.0, 1.0),
 			clamp(dist_to_flag.y / 648.0, -1.0, 1.0),
+			#Velocity
 			clamp(vel.x / 450.0, -1.0, 1.0),
 			clamp(vel.y / 450.0, -1.0, 1.0),
-			clamp(rad_to_deg(rot) / 90.0, -1.0, 1.0),
+			#Rotation
+			clamp(rad_to_deg(rot) / 90.0, -1.0, 1.0)
 		])
 	
-	func apply_reward(score_delta):
+	func apply_reward(score_delta: float) -> void:
 		accumulated_fitness += score_delta
 	
-	func did_hit_wall():
-		return pos.y < -304.0 or pos.x < -546.0 or pos.x > 546.0
+	#Collision checks
+	func did_hit_wall() -> bool: return pos.y < -304.0 or pos.x < -546.0 or pos.x > 546.0
+	func did_hit_ground() -> bool: return pos.y > 304.0
+	func eliminate() -> void: enabled = false
 	
-	func did_hit_ground():
-		return pos.y > 304.0
-	
-	func eliminate():
-		enabled = false
-	
-	func get_fitness():
-		if accumulated_fitness <= 0.01: return 0.01
-		return accumulated_fitness
-	
-	func get_pos():
-		return pos
-	
-	func get_vel():
-		return vel
-	
-	func get_rot():
-		return rot
-	
-	func is_enabled():
-		return enabled
+	#Getters
+	func get_fitness() -> float: return max(0.01, accumulated_fitness)
+	func get_pos() -> Vector2: return pos
+	func get_vel() -> Vector2: return vel
+	func get_rot() -> float: return rot
+	func is_enabled() -> bool: return enabled
 
-func initialize_window_properties():
-	#Black background
+#Initialization functions
+func _ready() -> void:
+	randNum.randomize()
+	create_environment()
+	reset_scene()
+	initialize_neat()
+	initialize_window_properties()
+
+func initialize_window_properties() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
-	
-	#Set resolution to (1152, 648)
 	var window = get_window()
 	var resolution = Vector2i(1152, 648)
+	
 	window.content_scale_size = resolution
 	window.size = resolution
 	window.move_to_center()
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	#Increase physics frames so nothing is skipped
-	Engine.max_physics_steps_per_frame = int(engine_speed)
 	
+	change_speed(TRAIN_SPEED)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	get_viewport().canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 
-func initialize_neat():
-	#Set up the neat configuration
-	config.initialize(INPUTS, OUTPUTS, POPULATION_SIZE, SPECIES_COUNT, INITIAL_CONNECTIONS, WEIGHT_MUTATE_RATE, CONNECTION_MUTATE_RATE, TOGGLE_MUTATE_RATE, NODE_MUTATE_RATE)
+func initialize_neat() -> void:
+	config.initialize(INPUTS, OUTPUTS, POPULATION_SIZE, SPECIES_COUNT, INITIAL_CONNECTIONS, MAX_MEMORY_FRAMES, WEIGHT_MUTATION_CHANCE, CONNECTION_MUTATION_CHANCE, TOGGLE_MUTATION_CHANCE, NEURON_MUTATION_CHANCE, LEAK_MUTATION_CHANCE, CONNECTION_CAP, NEURON_CAP)
 	
-	#Initialize the first population in NEAT given the configuration settings (use this if starting a training process)
+	#Initialize a new population
 	neat.initialize_population(config)
 	
-	#Import data, assign that data to a genome, then import that genome template and use config settings (use this if resuming a training process using genome data)
-	#var import_data = [8, 2, [1, 8, 0.32637512683868], [1, 10, 0.65536147356033], [2, 9, 1.04183828830719], [3, 8, -0.53369921445847], [3, 14, 0.43400871753693], [3, 16, 0.4502070248127], [4, 9, -0.92497211694717], [4, 12, -0.43492788076401], [4, 14, 0.54411935806274], [4, 16, -0.28102505207062], [5, 8, 2.66900682449341], [5, 10, -0.61479961872101], [6, 9, -1.95864701271057], [6, 11, -0.97643214464188], [7, 8, 0.19391617178917], [7, 13, -0.8073439002037], [7, 14, -1.26484084129333], [7, 16, -0.51458162069321], [10, 16, -0.19211566448212], [11, 14, -0.12684881687164], [11, 16, 0.31627705693245], [12, 9, 0.29102486371994], [12, 15, 1.08921349048615], [13, 8, -0.28785419464111], [13, 14, 0.55298346281052], [14, 16, -0.50482183694839], [15, 8, -0.35370123386383], [16, 8, 0.79390281438828]]
-	#var import_genome = GenomeData.new()
-	#import_genome.initialize(import_data)
-	#neat.import_template(import_genome, config)
+	#Initialize a population from a previously trained network (comment the initialize_population function above if importing instead)
+	#var import_data = [8, 2, 200, [1, 10, -0.55513173341751, 13.0345277786255, 4.33606100082397], [1, 11, 0.04438260197639, 13.0345277786255, 1.96329581737518], [2, 8, -0.72602152824402, 4.91134262084961, 3.82237982749939], [2, 9, 1.32466447353363, 4.91134262084961, 1.16543114185333], [3, 8, -0.98600721359253, 8.24328327178955, 3.82237982749939], [3, 12, -0.4719603061676, 8.24328327178955, 13.171537399292], [3, 11, -0.99646759033203, 8.24328327178955, 1.96329581737518], [4, 8, 0.34761983156204, 4.37600612640381, 3.82237982749939], [4, 9, -0.71053582429886, 4.37600612640381, 1.16543114185333], [5, 8, 1.72303628921509, 7.9944429397583, 3.82237982749939], [5, 9, -0.05830373615026, 7.9944429397583, 1.16543114185333], [5, 12, -0.10181517899036, 7.9944429397583, 13.171537399292], [6, 8, 0.16447421908379, 4.38318872451782, 3.82237982749939], [6, 9, -2.04158234596252, 4.38318872451782, 1.16543114185333], [7, 8, 0.64269423484802, 4.50900554656982, 3.82237982749939], [7, 12, 0.19304879009724, 4.50900554656982, 13.171537399292], [10, 8, -0.17406439781189, 4.33606100082397, 3.82237982749939], [12, 8, -0.20479075610638, 13.171537399292, 3.82237982749939], [11, 9, -0.02753337845206, 1.96329581737518, 1.16543114185333]]
+	#var importGenome = GenomeData.new()
+	#importGenome.initialize(import_data)
+	#neat.import_template(importGenome, config)
 
-func img_data_to_texture(img_data):
+func img_data_to_texture(img_data: String) -> ImageTexture:
 	var buffer = Marshalls.base64_to_raw(img_data)
 	var img = Image.new()
 	img.load_png_from_buffer(buffer)
 	return ImageTexture.create_from_image(img)
 
-func create_environment():
-	
-	#Create camera
+func create_environment() -> void:
 	var camera = Camera2D.new()
 	add_child(camera)
 	camera.enabled = true
 	
-	#Create background stars
+	#Create stars in background
 	var stars = GPUParticles2D.new()
 	stars.amount = 400
 	stars.lifetime = 10.0
@@ -189,6 +184,7 @@ func create_environment():
 	particles.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	particles.emission_box_extents = Vector3(572.0, 324.0, 1.0)
 	particles.gravity = Vector3.ZERO
+	
 	var scale_curve = CurveTexture.new()
 	var curve = Curve.new()
 	curve.add_point(Vector2(0.0, 0.0))
@@ -199,223 +195,201 @@ func create_environment():
 	stars.process_material = particles
 	add_child(stars)
 	
-	#Create flag
-	var flag_node = Node2D.new()
-	var flag_fly = Polygon2D.new()
-	flag_fly.polygon = PackedVector2Array([Vector2(-8.0, -64.0), Vector2(8.0, -64.0), Vector2(32.0, -52.0), Vector2(8.0, -40.0), Vector2(-8.0, -40.0)])
-	flag_fly.color = Color.RED
-	var flag_pole = Polygon2D.new()
-	flag_pole.polygon = PackedVector2Array([Vector2(-8.0, 0.0), Vector2(-8.0, -40.0), Vector2(8.0, -40.0), Vector2(8.0, 0.0)])
-	flag_pole.color = Color.WHITE
-	add_child(flag_node)
-	flag_node.add_child(flag_fly)
-	flag_node.add_child(flag_pole)
-	flag_node.position.y = 324.0
+	#Creating flag node up here but adding flag to scene tree below because i want flag to be in front of ship when overlapping but flag_node must be passed into the ship initialization
+	var flag_node = Sprite2D.new()
 	
-	#Add a node to hold the ships in
+	#Create and initialize ships
 	var ship_manager_node = Node2D.new()
 	add_child(ship_manager_node)
-	
-	#Cycle through amount of ships we want to create
 	for i in POPULATION_SIZE:
-		#Create the ships node / visual
 		var ship_node = Node2D.new()
 		ship_manager_node.add_child(ship_node)
+		
 		var ship_texture = Sprite2D.new()
 		ship_texture.texture = img_data_to_texture(ship_img_data)
-		var flame_texture = Sprite2D.new()
-		flame_texture.texture = img_data_to_texture(flame_img_data)
-		ship_node.add_child(ship_texture)
 		var random_color = Vector3(randf_range(0.1, 1.0), randf_range(0.1, 1.0), randf_range(0.1, 1.0)).normalized()
 		ship_texture.self_modulate = Color(random_color.x, random_color.y, random_color.z, 1.0)
-		ship_texture.add_child(flame_texture)
+		
+		var flame_texture = Sprite2D.new()
+		flame_texture.texture = img_data_to_texture(flame_img_data)
 		flame_texture.position.y = 11
 		
-		#Create the ship object from class defined above
+		ship_node.add_child(ship_texture)
+		ship_texture.add_child(flame_texture)
+		
 		var new_ship = ShipData.new(flag_node, ship_node)
 		ships.push_back(new_ship)
 	
-	#Create label
-	var label = Label.new()
-	add_child(label)
-	label_node = label
+	#Create flag
+	flag_node.texture = img_data_to_texture(flag_img_data)
+	add_child(flag_node)
+	flag_node.position.y = 324.0
+	
+	#Create Label for displaying mode (train or test)
+	label_node = Label.new()
+	add_child(label_node)
 	label_node.global_position = Vector2(-576.0, -324.0)
 
-func reset_scene():
-	#Reset the time, establish if in training or testing mode, and randomize all ships starting position
-	time_left = max_time_per_trial
+func reset_scene() -> void:
+	time_left = MAX_TIME_PER_TRIAL
 	ship_starting_pos = randNum.randf_range(-500.0, 500.0)
 	current_mode = mode
 	
-	#If train mode, continue
+	ShipData.flag.position.x = randNum.randf_range(-500.0, 500.0)
+	
 	if current_mode == "train":
-		#Run engine fast
-		Engine.time_scale = engine_speed
-		#Reset all ships and make visible
+		change_speed(TRAIN_SPEED)
 		for i in POPULATION_SIZE:
 			ships[i].reset(ship_starting_pos)
 			ships[i].shipNode.visible = true
-		#Randomize flag position
-		ShipData.flag.position.x = randNum.randf_range(-500.0, 500.0)
 	
-	#If teset mode, continue
 	elif current_mode == "test":
-		#Run at normal speed (x1.0)
-		Engine.time_scale = 1.0
-		#Reset all ships but only leave one visible
+		change_speed(1.0)
 		for i in POPULATION_SIZE:
 			ships[i].reset(ship_starting_pos)
-			if i > 0:
-				ships[i].shipNode.visible = false
-		#Randomize flag position
-		ShipData.flag.position.x = randNum.randf_range(-500.0, 500.0)
-
-func _ready() -> void:
-	randNum.randomize()
-	create_environment()
-	reset_scene()
-	initialize_neat()
-	initialize_window_properties()
+			#Make only the first ship visible for testing
+			ships[i].shipNode.visible = (i == 0)
 
 func _physics_process(delta: float) -> void:
-	var eng_speed = engine_speed
-	var other_mode
-	if mode == "test":
-		eng_speed = 1.0
-		other_mode = "train"
-	else:
-		other_mode = "test"
-	label_node.text = "Engine speed: " + str(eng_speed) + "\nGen: " + str(gen) + "\n" + mode.capitalize() + " - Press Left Key to Switch to " + str(other_mode) + "\nPress Space to print best network data"
+	label_node.text = mode
 	
-	#Switch mode
 	if Input.is_action_just_pressed("ui_left"):
-		if mode == "train" and best_ship_fitness >= 0.01: mode = "test"
-		elif mode == "test": mode = "train"
+		if mode == "train" and best_ship_fitness >= 0.01:
+			mode = "test"
+		elif mode == "test":
+			mode = "train"
 	
-	#Reduce time left by delta
+	if Input.is_action_just_pressed("ui_accept"):
+		print(best_ship_genome.get_genome_contents())
+		best_ship_genome.print()
+	
 	time_left -= delta
 	
-	#Run proper functinos (train or test)
 	if current_mode == "train":
 		train(delta)
 	elif current_mode == "test":
-		#Initialize NetworkAgent from the best genome
-		test_ship.initialize_agent(best_ship_genome)
 		test(delta)
-	
-	#Press space to print best genome contents
-	if Input.is_action_just_pressed("ui_accept"):
-		print("BEST GENOME CONTENTS:")
-		print(best_ship_genome.get_genome_contents())
 
-func train(delta):
-	#At the start, all ships are active
+func train(delta: float) -> void:
 	var ships_remaining = POPULATION_SIZE
 	
-	#Cycle through all ships
+	#Run through all ships
 	for i in POPULATION_SIZE:
-		#Keep track of ship in current iteration
 		var current_ship = ships[i]
 		
-		#If our ship wasnt previously disabled (if its still running and in air), continue
 		if current_ship.is_enabled():
-			#Time out so kill the ship and apply rewards
+			#Check if the ship's run is over and calculate reward if so
 			if time_left <= 0.0:
 				current_ship.apply_reward(-35)
 				current_ship.eliminate()
-				var previous_fitness = neat.get_network_fitness(i)
-				neat.set_network_fitness(i, previous_fitness + current_ship.get_fitness())
-				pass
-			#Hit wall so kill the ship and apply rewards
-			if current_ship.did_hit_wall():
+			elif current_ship.did_hit_wall():
 				current_ship.apply_reward(-50)
 				current_ship.eliminate()
-				var previous_fitness = neat.get_network_fitness(i)
-				neat.set_network_fitness(i, previous_fitness + current_ship.get_fitness())
-				pass
-			#Hit ground so kill the ship and apply rewards
-			if current_ship.did_hit_ground():
-				#Rewarded for proximity to flag, soft landing, and upright landing
-				var dist_to_flag = abs(current_ship.flag.global_position.x - current_ship.get_pos().x) / 576.0 #ship dist to flag from 0 (on flag) to 1 (on edge of screen)
+			elif current_ship.did_hit_ground():
+				#Landing rewards (distance to flag, soft landing, upright)
+				var dist_to_flag = abs(current_ship.flag.global_position.x - current_ship.get_pos().x) / 576.0
 				var proximity_reward = 100.0 - 250.0 * dist_to_flag
 				var landing_velocity = clamp(current_ship.get_vel().length(), 0.0, 600.0) / 600.0
-				var soft_landing_reward = (1.0 - landing_velocity) * 50.0
+				var soft_landing_reward = (1.0 - landing_velocity) * 70.0
 				var upright_amount = rad_to_deg(current_ship.get_rot())
-				var upright_landing_reward = (1.0 - clamp(abs(upright_amount) / 70.0, 0.0, 1.0)) * 40.0
+				var upright_landing_reward = (1.0 - clamp(abs(upright_amount) / 70.0, 0.0, 1.0)) * 70.0
+				
 				current_ship.apply_reward(proximity_reward + soft_landing_reward + upright_landing_reward)
 				current_ship.eliminate()
+			
+			#Add the fitness to the network in NEAT
+			if !current_ship.is_enabled():
 				var previous_fitness = neat.get_network_fitness(i)
 				neat.set_network_fitness(i, previous_fitness + current_ship.get_fitness())
-				pass
+				continue
 			
-			#Passively reward for staying alive (delta is change in time so gets reward for time passing when enabled)
+			#Passively reward survival and punish extreme rotation
 			current_ship.apply_reward(delta)
+			var rot_deg = clamp(abs(rad_to_deg(current_ship.get_rot())) / 70.0, 0.0, 1.0)
+			current_ship.apply_reward(-rot_deg * delta / 4.0)
 			
-			#Passively punish for rotating too much (want to remain as upright as possible)
-			var rot_deg = rad_to_deg(current_ship.get_rot())
-			rot_deg = clamp(abs(rot_deg) / 70.0, 0.0, 1.0) #0 is no punishment, 70 degree angle is max punishment
-			current_ship.apply_reward(-rot_deg / 4.0) #Max punishment is -0.25 reward each frame
-			
-			#Gets ships throttle and turn (outputs of network) based on state (inputs to network)
+			#Grab the guess from the NEAT network based on state and update the ship
 			var state = current_ship.get_state()
 			var decision = neat.get_network_guess(i, state)
-			var throttle = decision[0] / 2.0 + 0.5 #Range throttle from 0 to 1 instead of -1 to 1 because we dont want the ship applying force backwards
+			var throttle = decision[0] / 2.0 + 0.5 #Range from 0 to 1 instead of -1 to 1 (because of tanh output function)
 			var turn = decision[1]
-			#Update the ship properties
-			current_ship.update_ship(delta, throttle, turn)
+			
+			current_ship.update_ship(throttle, turn, delta)
 		
-		#If the ship isnt enabled, then decrease remaining ships by 1
+		#Track living ships
 		if !current_ship.is_enabled():
 			ships_remaining -= 1
 	
-	#If no more remaining ships, continue
+	#If there are no ships remaining in the current trial, continue
 	if ships_remaining <= 0:
-		#A trial has finished so increase counter
 		current_trial += 1
-		#Manage the best performing network
-		var highest_fitness = 0.0
-		var highest_index = -1
-		for i in POPULATION_SIZE:
-			var current_fit = ships[i].get_fitness()
-			if current_fit > highest_fitness or highest_index == -1:
-				highest_fitness = current_fit
-				highest_index = i
 		
-		#If we ran through trials_per_gen amount of trials, go to the next gen
-		if current_trial % trials_per_gen == 0:
+		for i in POPULATION_SIZE:
+			neat.clear_network_memory(i)
+		
+		#If enough trials have passed, breed next generation
+		if current_trial % TRIALS_PER_GEN == 0:
 			gen += 1
 			current_trial = 0
+			var highest_fitness = 0.0
+			var highest_index = -1
 			
+			#Evaluate final fitness and apply size penalties to keep the network at a minimum size
+			for i in POPULATION_SIZE:
+				var avg_fit = neat.get_network_fitness(i) / TRIALS_PER_GEN
+				var penalty = (neat.get_network_connection_amount(i) * 0.2) + (neat.get_network_neuron_amount(i) * 0.33)
+				var final_fit = max(0.02, avg_fit - penalty)
+				
+				neat.set_network_fitness(i, final_fit)
+				
+				if final_fit > highest_fitness or highest_index == -1:
+					highest_fitness = final_fit
+					highest_index = i
+			
+			#Update the global champ
+			if highest_fitness > best_ship_fitness or gen % GENS_FORCE_CHAMP_RESET == 0 or best_ship_fitness < 0.01:
+				if gen % GENS_FORCE_CHAMP_RESET == 0:
+					print("Forcing Champion Reset.")
+					print(best_ship_genome.get_genome_contents())
+				
+				best_ship_fitness = highest_fitness
+				
+				# Extract pruned data and assign to testing agent
+				var raw_genome_array = neat.extract_pruned_network_data(highest_index).get_genome_contents()
+				best_ship_genome = GenomeData.new()
+				best_ship_genome.initialize(raw_genome_array)
+				test_ship.initialize_agent(best_ship_genome)
+			
+			if gen > 1: print("Time of last gen: ", Time.get_unix_time_from_system() - last_time)
+			last_time = Time.get_unix_time_from_system()
 			print("Gen ", gen, " highest: ", highest_fitness, " --- Global highest: ", best_ship_fitness)
 			
-			if highest_fitness > best_ship_fitness or gen % force_champ_reset == 0 or best_ship_fitness < 0.01:
-				best_ship_fitness = highest_fitness
-				print("NEW CHAMP!!!")
-				best_ship_genome = neat.extract_pruned_network_data(highest_index)
-				best_ship_genome.print()
-			
+			#Get the next generation based on fitness evaluations
 			neat.next_generation()
 		
+		#Start the next trial
 		reset_scene()
 
-func test(delta):
-	#Grab the visible ship
+func test(delta: float) -> void:
 	var current_ship = ships[0]
 	
 	if current_ship.is_enabled():
-		#Kill the current ship if conditions below are met
 		if time_left <= 0.0 or current_ship.did_hit_wall() or current_ship.did_hit_ground():
 			current_ship.eliminate()
-			pass
-		
-		#Gets ships throttle and turn (outputs of network) based on state (inputs to network)
-		var decision = test_ship.guess(current_ship.get_state())
-		var throttle = decision[0] / 2.0 + 0.5 #Range throttle from 0 to 1 instead of -1 to 1 because we dont want the ship applying force backwards
-		var turn = decision[1]
-		#Update the ship properties
-		current_ship.update_ship(delta, throttle, turn)
+		else:
+			var decision = test_ship.guess(current_ship.get_state())
+			var throttle = decision[0] / 2.0 + 0.5
+			var turn = decision[1]
+			current_ship.update_ship(throttle, turn, delta)
 	
-	#Reset scene if one ship becomes disabled
 	if !current_ship.is_enabled():
+		test_ship.clear_memory()
 		reset_scene()
+
+func change_speed(multi: float) -> void:
+	#Allow engine to speed up for training and slow down for testing
+	eng_speed = multi
+	Engine.time_scale = multi
+	Engine.physics_ticks_per_second = int(60 * multi)
+	Engine.max_physics_steps_per_frame = int(multi + 10.0)
 ```
