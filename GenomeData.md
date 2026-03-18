@@ -1,4 +1,3 @@
-# GenomeData
 **Inherits:** `Resource`
 
 A container resource that stores the complete topology and weight data of a single network.
