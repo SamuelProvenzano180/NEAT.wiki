@@ -10,7 +10,7 @@ A container resource that stores the complete topology and weight data of a sing
 | Return Type | Method | Description |
 | :--- | :--- | :--- |
 | `void` | **[initialize](#initialize)** ( genome_array: Array ) | Imports the genome array into the object. |
-| `Array` | **[get_genome_contents](#initiget_genome_contentslize)** ( ) | Getter for the genome array. |
+| `Array` | **[get_genome_contents](#get_genome_contents)** ( ) | Getter for the genome array. |
 | `void` | **[print](#print)** ( ) | Print out the genome contents. |
 
 ## Method Descriptions
