@@ -1,4 +1,3 @@
-# NEATConfig
 **Inherits:** `Resource`
 
 A configuration resource that stores the hyperparameters for the evolutionary process.
