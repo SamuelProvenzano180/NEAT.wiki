@@ -45,7 +45,7 @@ func get_network_guess(index: int, inputs: PackedFloat32Array) -> PackedFloat32A
 ```
 
 Processes the input array through the network at the given index.
-*NOTE*: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
+NOTE: Since CTRNN are being utilized, you may get different outputs from the same inputs since neurons are using leaky integrators.
 
 ### clear_network_memory
 ```gdscript
