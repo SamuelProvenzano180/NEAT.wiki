@@ -9,3 +9,5 @@ Step 4: Unzip the folder you downloaded and drag the contents within into the ne
 Step 5: Open your Godot project editor. (MacOS users: You may need to open your Mac's System Settings -> Privacy & Security to allow the plugin to run). Navigate to Project -> Project Settings -> Plugins and click the check box beside NEAT to enable the plugin.
 
 Step 6: Restart the engine. If everything worked, you should see `"NEAT GDExtension plugin loaded"` in your output panel.
+
+NOTE: This has been tested for MacOS and windows (briefly), but not for Linux currently.
