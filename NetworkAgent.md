@@ -18,6 +18,16 @@ The `NetworkAgent` is optimized for execution speed and low memory overhead. It 
 
 ## Method Descriptions
 
-### load_genome
+### initialize_agent
 ```gdscript
-func load_genome(genome: GenomeData) -> void
+func initialize_agent(genome: GenomeData) -> void
+```
+
+Sets up the internal neural structure.
+
+### guess
+```gdscript
+func guess(inputs: PackedFloat32Array) -> PackedFloat32Array
+```
+
+Sets up the internal neural structure.
