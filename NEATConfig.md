@@ -6,6 +6,8 @@ A configuration resource that stores the hyperparameters for the evolutionary pr
 ## Description
 `NEATConfig` allows you to define how your population evolves. By saving this as a `.tres` file in Godot, you can easily tweak mutation rates or population sizes without recompiling your C++ code.
 
+## Methods
+
 | Return Type | Method | Description |
 | :--- | :--- | :--- |
 | `void` | **[initialize_population](#initialize_population)** ( configuration: `NEATConfig` ) | Seeds a new population based on parameters in the provided config. |
