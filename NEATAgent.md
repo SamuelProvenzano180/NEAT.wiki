@@ -1,4 +1,3 @@
-# NEATAgent
 **Inherits:** `RefCounted`
 
 The core controller for the CTRNN-NEAT evolutionary process. This class manages the lifecycle of a population, from initial seeding to cross-generational breeding and optimization.
