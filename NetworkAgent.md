@@ -1,10 +1,10 @@
 # NetworkAgent
 **Inherits:** `RefCounted`
 
-A lightweight inference engine designed to run a single trained CTRNN-NEAT network. Use this class for execution of the trained network in your game.
+A class designed to run a single trained CTRNN-NEAT network. Use this class for execution of the trained network in your game.
 
 ## Description
-The `NetworkAgent` is optimized for execution speed and low memory overhead. It does not contain any evolutionary logic (mutation, speciation, etc.). Instead, it loads a `GenomeData` resource and processes inputs based on that specific topology.
+The `NetworkAgent` is optimized for execution speed and low memory usage. It does not contain any evolutionary logic (mutation, speciation, etc.). Instead, it loads a `GenomeData` object and processes inputs based on that specific topology.
 
 ## Methods
 
