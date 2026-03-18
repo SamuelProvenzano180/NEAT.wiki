@@ -1,5 +1,7 @@
 NOTE: This demo project was created using Godot 4.5
 
+Watch it learn here: https://www.youtube.com/watch?v=NXMCGxy12ts
+
 In a Godot project after the plugin has been imported, create a new scene. Attach a script to that root node (Node2D) and paste the script below into it. Run the program and watch NEAT learn to play Lunar Lander.
 
 ```GDScript
