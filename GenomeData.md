@@ -17,7 +17,7 @@ A container resource that stores the complete topology and weight data of a sing
 
 ### initialize
 ```gdscript
-func initialize(genome_array: `Array`) -> void
+func initialize(genome_array: Array) -> void
 ```
 
 Imports the genome array into the object.
