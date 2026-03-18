@@ -41,7 +41,7 @@ func import_template(genome_data: GenomeData, configuration: NEATConfig) -> void
 
 Seeds the entire population using a single GenomeData object (usually a "Champion" from a previous run). This allows for continuous training or fine-tuning of an existing brain.
 
-Note: In regards to `connection_cap` and `neuron_cap`, 
+Note: In regard to `connection_cap` and `neuron_cap`, if the network created from `GenomeData` exceeds these values initially, no data will be immediately culled. Instead, mutations that cause the creation of enabled connections and neurons will not occur until the connection amount and neuron amount are less than those cap values.
 
 ### get_network_guess
 ```gdscript
