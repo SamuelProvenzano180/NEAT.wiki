@@ -31,6 +31,7 @@ func initialize_population(configuration: NEATConfig) -> void
 ```
 
 Sets up a fresh population. It creates an initial set of networks with the specified input/output count, connecting them with random weights based on the initial_enabled_percent in the config.
+NOTE: Bias node is automatically added as another input neuron. You must NOT add a 1.0 for bias input at the end of your guess array since that is dealt with internally.
 
 ### import_template
 ```gdscript
